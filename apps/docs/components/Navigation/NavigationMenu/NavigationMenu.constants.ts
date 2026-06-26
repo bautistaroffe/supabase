@@ -891,6 +891,10 @@ export const auth: NavMenuConstant = {
               url: '/guides/auth/auth-hooks/send-email-hook' as `/${string}`,
             },
             {
+              name: 'SMS verification hook',
+              url: '/guides/auth/auth-hooks/sms-verification-hook' as `/${string}`,
+            },
+            {
               name: 'MFA verification hook',
               url: '/guides/auth/auth-hooks/mfa-verification-hook' as `/${string}`,
             },

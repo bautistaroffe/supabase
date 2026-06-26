@@ -11,6 +11,8 @@ The Send SMS Hook replaces Supabase's built-in SMS sending. You can use this hoo
 - Fall back to another provider if your primary one fails
 - Adjust the message body to include platform specific fields such as the [`AppHash`](https://developers.google.com/identity/sms-retriever/overview)
 
+If your provider generates and verifies the OTP outside of Supabase Auth, you can pair this hook with the [SMS Verification Hook](/docs/guides/auth/auth-hooks/sms-verification-hook). In that case, return a provider-specific verification identifier from this hook so Supabase can pass it back during verification.
+
 **Inputs**
 
 | Field  | Type                                              | Description                                                     |
@@ -276,7 +278,19 @@ The Send SMS Hook replaces Supabase's built-in SMS sending. You can use this hoo
 
 **Outputs**
 
-- No outputs are required. An empty response with a status code of 200 is taken as a successful response.
+No outputs are required. An empty response with a status code of 200 is taken as a successful response.
+
+If your provider returns a verification session or challenge identifier that must be used later to validate the user's OTP, you can optionally return:
+
+| Field                      | Type     | Description                                                                                      |
+| -------------------------- | -------- | ------------------------------------------------------------------------------------------------ |
+| `provider_verification_id` | `string` | Optional identifier returned by your provider and passed to the [SMS Verification Hook](/docs/guides/auth/auth-hooks/sms-verification-hook). |
+
+```json
+{
+  "provider_verification_id": "verify-session-123"
+}
+```
 
 <Tabs
   scrollable

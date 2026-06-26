@@ -24,6 +24,7 @@ The following hooks are available:
 | [Custom Access Token](/docs/guides/auth/auth-hooks/custom-access-token-hook)             | Free, Pro            |
 | [Send SMS](/docs/guides/auth/auth-hooks/send-sms-hook)                                   | Free, Pro            |
 | [Send Email](/docs/guides/auth/auth-hooks/send-email-hook)                               | Free, Pro            |
+| [SMS Verification Attempt](/docs/guides/auth/auth-hooks/sms-verification-hook)           | Teams and Enterprise |
 | [MFA Verification Attempt](/docs/guides/auth/auth-hooks/mfa-verification-hook)           | Teams and Enterprise |
 | [Password Verification Attempt](/docs/guides/auth/auth-hooks/password-verification-hook) | Teams and Enterprise |
 
@@ -136,12 +137,13 @@ Deno.serve(async (req) => {
 
 ### Developing
 
-Let us develop a Hook locally and then deploy it to the cloud. As a recap, here’s a list of available Hooks
+Let us develop a Hook locally and then deploy it to the cloud. As a recap, here's a list of available Hooks
 
 | Hook                          | Suggested Function Name         | When it is called                                  | What it Does                                                                                              |
 | ----------------------------- | ------------------------------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | Send SMS                      | `send_sms`                      | Each time an SMS is sent                           | Allows you to customize message content and SMS Provider                                                  |
 | Send Email                    | `send_email`                    | Each time an Email is sent                         | Allows you to customize message content and Email Provider                                                |
+| SMS Verification Attempt      | `sms_verification_attempt`      | Each time a user tries to verify a phone OTP.      | Lets you delegate OTP verification to an external provider or verification service.                       |
 | Custom Access Token           | `custom_access_token`           | Each time a new JWT is created                     | Returns the claims you wish to be present in the JWT.                                                     |
 | MFA Verification Attempt      | `mfa_verification_attempt`      | Each time a user tries to verify an MFA factor.    | Returns a decision on whether to reject the attempt and future ones, or to allow the user to keep trying. |
 | Password Verification Attempt | `password_verification_attempt` | Each time a user tries to sign in with a password. | Return a decision whether to allow the user to reject the attempt, or to allow the user to keep trying.   |
@@ -327,6 +329,7 @@ Hooks return status codes based on the nature of the response. These status code
 `204` Status is not supported by the following hooks which require a response body:
 
 - [Custom Access Token](/docs/guides/auth/auth-hooks/custom-access-token-hook)
+- [SMS Verification Attempt](/docs/guides/auth/auth-hooks/sms-verification-hook)
 - [MFA Verification Attempt](/docs/guides/auth/auth-hooks/mfa-verification-hook)
 - [Password Verification Attempt](/docs/guides/auth/auth-hooks/password-verification-hook)
 
@@ -390,6 +393,13 @@ Each Hook description contains an example JSON Schema which you can use in conju
     <Link href="/guides/auth/auth-hooks/send-email-hook" passHref>
       <GlassPanel title="Send Email">
         Use a custom email provider to send authentication messages
+      </GlassPanel>
+    </Link>
+  </div>
+  <div className="col-span-4">
+    <Link href="/guides/auth/auth-hooks/sms-verification-hook" passHref>
+      <GlassPanel title="SMS Verification">
+        Delegate phone OTP verification to an external verification provider
       </GlassPanel>
     </Link>
   </div>
