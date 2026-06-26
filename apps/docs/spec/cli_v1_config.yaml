@@ -1300,7 +1300,7 @@ parameters:
     required: false
     default: 'false'
     description: |
-      Enable Auth Hook. Possible values for `hook_name` are: `custom_access_token`, `send_sms`, `send_email`, `mfa_verification_attempt`, and `password_verification_attempt`.
+      Enable Auth Hook. Possible values for `hook_name` are: `custom_access_token`, `send_sms`, `send_email`, `sms_verification_attempt`, `mfa_verification_attempt`, and `password_verification_attempt`.
     links:
       - name: 'Auth Hooks'
         link: 'https://supabase.com/docs/guides/auth/auth-hooks'
